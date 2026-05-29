@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="株式会社Wonderwallは、医療・看護研修、オンラインスクール、自費訪問看護、介護予防、健康・美容プロダクト、各種セミナー運営を通じて、安心できる未来を支えます。">
+    <title>株式会社Wonderwall | Nursing & Life Innovation</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN: Cloudflare Pages にそのまま配置可能 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eefdfb',
+                            100: '#d4f8f4',
+                            200: '#aef0e8',
+                            300: '#70ded3',
+                            400: '#32c3b8',
+                            500: '#13a69d',
+                            600: '#0d837e',
+                            700: '#106966',
+                            800: '#125453',
+                            900: '#134747'
+                        },
+                        coral: '#f9736b',
+                        sand: '#f7f1e8',
+                        ink: '#11222a'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans JP', 'sans-serif'],
+                        display: ['Outfit', 'Noto Sans JP', 'sans-serif']
+                    },
+                    boxShadow: {
+                        soft: '0 24px 70px rgba(15, 79, 76, 0.12)',
+                        glow: '0 24px 90px rgba(19, 166, 157, 0.24)'
+                    },
+                    backgroundImage: {
+                        mesh: 'radial-gradient(circle at 12% 18%, rgba(112,222,211,0.30), transparent 28%), radial-gradient(circle at 84% 14%, rgba(249,115,107,0.20), transparent 30%), linear-gradient(135deg, #f8fffd 0%, #eefdfb 46%, #fff8f2 100%)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --header-height: 80px;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: #11222a;
+            overflow-x: hidden;
+            background: #fbfdfc;
+        }
+
+        .font-display {
+            font-family: 'Outfit', 'Noto Sans JP', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.76);
+            border: 1px solid rgba(255, 255, 255, 0.70);
+            box-shadow: 0 24px 70px rgba(15, 79, 76, 0.12);
+            backdrop-filter: blur(18px);
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-family: 'Outfit', 'Noto Sans JP', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            color: #0d837e;
+            text-transform: uppercase;
+        }
+
+        .section-label::before {
+            content: '';
+            display: inline-block;
+            width: 2.3rem;
+            height: 1px;
+            background: currentColor;
+            opacity: 0.55;
+        }
+
+        .hero-title {
+            text-wrap: balance;
+        }
+
+        .balance-text {
+            text-wrap: balance;
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.055);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+
+            .fade-up {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Header -->
+    <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/40 bg-white/82 backdrop-blur-xl transition-all duration-300">
+        <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
+            <a href="#home" class="group flex items-center gap-3" aria-label="Wonderwall トップへ戻る">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-glow transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+                    <i data-lucide="shield-plus" class="h-6 w-6"></i>
+                </span>
+                <span class="leading-none">
+                    <span class="block font-display text-xl font-extrabold tracking-[0.12em] text-brand-900">Wonderwall</span>
+                    <span class="mt-1 block text-[10px] font-bold tracking-[0.22em] text-slate-400">株式会社Wonderwall</span>
+                </span>
+            </a>
+
+            <nav class="hidden items-center gap-8 md:flex" aria-label="メインナビゲーション">
+                <a href="#vision" class="text-sm font-bold text-slate-600 transition hover:text-brand-600">Vision</a>
+                <a href="#services" class="text-sm font-bold text-slate-600 transition hover:text-brand-600">Services</a>
+                <a href="#company" class="text-sm font-bold text-slate-600 transition hover:text-brand-600">Company</a>
+                <a href="#services" class="rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-700">事業を見る</a>
+            </nav>
+
+            <button id="mobile-menu-button" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 md:hidden" aria-label="メニューを開閉する" aria-expanded="false">
+                <i data-lucide="menu" class="h-5 w-5" id="icon-menu"></i>
+                <i data-lucide="x" class="hidden h-5 w-5" id="icon-close"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden border-t border-slate-100 bg-white/96 px-5 py-5 shadow-soft md:hidden">
+            <nav class="mx-auto grid max-w-7xl gap-2" aria-label="モバイルナビゲーション">
+                <a href="#vision" class="rounded-2xl px-4 py-3 text-sm font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Vision</a>
+                <a href="#services" class="rounded-2xl px-4 py-3 text-sm font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Services</a>
+                <a href="#company" class="rounded-2xl px-4 py-3 text-sm font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Company</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section id="home" class="relative isolate min-h-screen overflow-hidden bg-mesh pt-20">
+            <div class="absolute inset-0 -z-10 opacity-[0.34]">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1800&q=85" alt="医療とケアの現場イメージ" class="h-full w-full object-cover mix-blend-luminosity">
+            </div>
+            <div class="absolute inset-0 -z-10 bg-gradient-to-br from-white/90 via-brand-50/82 to-sand/88"></div>
+            <div class="absolute left-1/2 top-28 -z-10 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-brand-200/30 blur-3xl"></div>
+
+            <div class="mx-auto grid min-h-[calc(100vh-80px)] max-w-7xl items-center gap-12 px-5 py-20 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:px-8">
+                <div class="fade-up">
+                    <div class="mb-7 inline-flex items-center gap-3 rounded-full border border-white/70 bg-white/72 px-4 py-2 shadow-soft backdrop-blur-xl">
+                        <span class="flex h-2.5 w-2.5 rounded-full bg-brand-500 shadow-[0_0_0_6px_rgba(19,166,157,0.12)]"></span>
+                        <span class="font-display text-xs font-extrabold tracking-[0.24em] text-brand-800">NURSING & LIFE INNOVATION</span>
+                    </div>
+
+                    <h1 class="hero-title font-display text-4xl font-extrabold leading-[1.16] tracking-tight text-ink sm:text-5xl lg:text-7xl">
+                        医療の壁を越え、<span class="block bg-gradient-to-r from-brand-700 via-brand-500 to-coral bg-clip-text text-transparent">安心できる未来へ</span>
+                    </h1>
+
+                    <p class="balance-text mt-7 max-w-2xl text-base leading-9 text-slate-600 sm:text-lg">
+                        株式会社Wonderwallは、看護・医療現場の教育研修からオンラインスクール、自費訪問看護、健康・美容プロダクトまで、専門性と温かさで健やかなライフサイクルを支えます。
+                    </p>
+
+                    <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+                        <a href="#services" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-sm font-bold text-white shadow-glow transition hover:-translate-y-1 hover:bg-brand-700">
+                            事業内容を見る
+                            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                        </a>
+                        <a href="#vision" class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/70 px-7 py-4 text-sm font-bold text-ink shadow-soft backdrop-blur transition hover:-translate-y-1 hover:border-brand-200 hover:text-brand-700">
+                            私たちの想い
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative fade-up" style="transition-delay: 120ms;">
+                    <div class="absolute -left-6 top-10 z-10 hidden rounded-3xl bg-white/88 p-5 shadow-soft backdrop-blur-xl sm:block">
+                        <p class="font-display text-3xl font-extrabold text-brand-700">5つ</p>
+                        <p class="mt-1 text-xs font-bold leading-5 text-slate-500">の事業で医療と暮らしを支援</p>
+                    </div>
+                    <div class="absolute -right-4 bottom-12 z-10 hidden rounded-3xl bg-ink/92 p-5 text-white shadow-soft backdrop-blur-xl sm:block">
+                        <p class="text-xs font-bold tracking-[0.18em] text-brand-200">BASED IN MITAKA</p>
+                        <p class="mt-2 text-sm font-bold">地域と全国をつなぐ<br>ヘルスケアネットワーク</p>
+                    </div>
+                    <div class="relative overflow-hidden rounded-[2rem] border-[10px] border-white/70 bg-white shadow-soft">
+                        <img src="antranias-relief-265516.jpg" alt="医療従事者が利用者に寄り添うイメージ" class="aspect-[4/5] w-full object-cover sm:aspect-[5/6] lg:aspect-[4/5]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink/42 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision -->
+        <section id="vision" class="relative overflow-hidden bg-white py-24 sm:py-28">
+            <div class="absolute -right-40 top-16 h-96 w-96 rounded-full bg-brand-100/70 blur-3xl"></div>
+            <div class="absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-coral/10 blur-3xl"></div>
+
+            <div class="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+                <div class="mx-auto max-w-3xl text-center fade-up">
+                    <span class="section-label justify-center">Vision & Message</span>
+                    <h2 class="balance-text mt-5 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
+                        障壁を、驚きの架け橋へ。
+                    </h2>
+                    <p class="mt-6 text-base leading-8 text-slate-600">
+                        Wonderwallという名に込めた想いは、医療・看護・暮らしにある壁を、<br>次の可能性へ変えていくことです。
+                    </p>
+                </div>
+
+                <div class="mt-14 grid gap-8 lg:grid-cols-[0.82fr_1.18fr]">
+                    <div class="glass-card fade-up rounded-[2rem] p-8 sm:p-10">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+                            <i data-lucide="sparkles" class="h-7 w-7"></i>
+                        </div>
+                        <h3 class="mt-7 font-display text-2xl font-extrabold text-ink">専門性とぬくもりを同じ温度で</h3>
+                        <p class="mt-5 leading-8 text-slate-600">
+                            医療現場で求められる知識や技術だけでなく、患者様、利用者様、働く人の心に寄り添う姿勢を大切にしています。
+                        </p>
+                        <div class="mt-8 grid grid-cols-2 gap-3 text-sm font-bold text-slate-600">
+                            <div class="rounded-2xl bg-white/70 p-4">Education</div>
+                            <div class="rounded-2xl bg-white/70 p-4">Home Care</div>
+                            <div class="rounded-2xl bg-white/70 p-4">Healthcare</div>
+                            <div class="rounded-2xl bg-white/70 p-4">Seminar</div>
+                        </div>
+                    </div>
+
+                    <article class="fade-up rounded-[2rem] bg-ink p-8 text-white shadow-soft sm:p-12" style="transition-delay: 100ms;">
+                        <i data-lucide="quote" class="h-12 w-12 rotate-180 text-brand-300/70"></i>
+                        <p class="mt-6 text-lg font-bold leading-10 sm:text-xl">
+                            医療や看護の現場は日々進化し、同時に多種多様な課題、すなわち「壁」に直面しています。
+                        </p>
+                        <p class="mt-6 leading-9 text-slate-300">
+                            私たちは、それらの「壁」をただ遮るものと捉えるのではなく、乗り越えることで新しい景色や驚きに出会えるスタートラインだと考えています。病院からご家庭、そして個人の美と健康まで。確かな知見とあたたかなアプローチを大切にしながら、より良い社会のインフラとして皆様を力強く後押しし続けます。
+                        </p>
+                        <div class="mt-10 border-t border-white/10 pt-7 text-right">
+                            <p class="font-display text-xs font-bold tracking-[0.22em] text-brand-200">REPRESENTATIVE DIRECTOR</p>
+                            <p class="mt-2 text-sm text-slate-300">代表取締役 <span class="ml-3 text-2xl font-bold tracking-[0.16em] text-white">谷合 美樹</span></p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section
+
+
+        <!-- Services -->
+        <section id="services" class="bg-slate-50 py-24 sm:py-28">
+            <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+                <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+                    <div class="fade-up">
+                        <span class="section-label">Our Business</span>
+                        <h2 class="balance-text mt-5 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
+                            多角的にアプローチする<br>5つの事業展開
+                        </h2>
+                    </div>
+                    <p class="fade-up max-w-2xl text-base leading-8 text-slate-600 lg:justify-self-end" style="transition-delay: 80ms;">
+                        医療・看護のプロフェッショナル教育から、毎日の生活に寄り添うヘルスケア・美容まで。信頼に基づくサービスを、必要な人へ確実に届けます。
+                    </p>
+                </div>
+
+                <div class="mt-14 grid gap-6 lg:grid-cols-2">
+                    <article class="service-card fade-up overflow-hidden rounded-[2rem] bg-white shadow-soft">
+                        <div class="service-image relative h-72 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=85" alt="病院・看護師向けプロフェッショナル研修" class="h-full w-full object-cover transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/72 via-ink/10 to-transparent"></div>
+                            <span class="absolute left-6 top-6 rounded-full bg-white/90 px-4 py-2 font-display text-xs font-extrabold tracking-[0.18em] text-brand-800">BUSINESS 01</span>
+                        </div>
+                        <div class="p-7 sm:p-9">
+                            <h3 class="balance-text font-display text-2xl font-extrabold leading-snug text-ink">病院・看護師向けプロフェッショナル研修</h3>
+                            <p class="mt-5 leading-8 text-slate-600">
+                                医療の最前線で働く病院関係者や看護師の方向けに、実務に即した質の高い研修プログラムを提供します。技術やスキルの向上にとどまらず、現場のコミュニケーション活性化や組織全体の成長を支えます。
+                            </p>
+                            <ul class="mt-6 grid gap-3 text-sm font-bold text-slate-600">
+                                <li class="flex gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i>最新の臨床・ケアに準拠したスキル研修</li>
+                                <li class="flex gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i>チームワークを高める看護コミュニケーション向上</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="service-card fade-up overflow-hidden rounded-[2rem] bg-white shadow-soft" style="transition-delay: 80ms;">
+                        <div class="service-image relative h-72 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85" alt="訪問看護ステーション・看護師向けオンラインスクール" class="h-full w-full object-cover transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/72 via-ink/10 to-transparent"></div>
+                            <span class="absolute left-6 top-6 rounded-full bg-white/90 px-4 py-2 font-display text-xs font-extrabold tracking-[0.18em] text-brand-800">BUSINESS 02</span>
+                        </div>
+                        <div class="p-7 sm:p-9">
+                            <h3 class="balance-text font-display text-2xl font-extrabold leading-snug text-ink">訪問看護ステーション・看護師向けオンラインスクール</h3>
+                            <p class="mt-5 leading-8 text-slate-600">
+                                訪問看護事業所様や個人の看護師様に向けて、場所を選ばずスキルを高められるオンライン教育システムを提供。訪問看護の基礎知識から実践的なケア手法、運営実務まで、現場で役立つ講義を展開します。
+                            </p>
+                            <ul class="mt-6 grid gap-3 text-sm font-bold text-slate-600">
+                                <li class="flex gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i>訪問看護ステーション運営に特化した学習プラン</li>
+                                <li class="flex gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i>個人看護師の自律的なスキルアップを支援</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="service-card fade-up overflow-hidden rounded-[2rem] bg-white shadow-soft" style="transition-delay: 120ms;">
+                        <div class="service-image relative h-72 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=85" alt="自費サービス訪問看護と介護予防事業" class="h-full w-full object-cover transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/72 via-ink/10 to-transparent"></div>
+                            <span class="absolute left-6 top-6 rounded-full bg-white/90 px-4 py-2 font-display text-xs font-extrabold tracking-[0.18em] text-brand-800">BUSINESS 03</span>
+                        </div>
+                        <div class="p-7 sm:p-9">
+                            <h3 class="balance-text font-display text-2xl font-extrabold leading-snug text-ink">自費サービス訪問看護・介護予防事業</h3>
+                            <p class="mt-5 leading-8 text-slate-600">
+                                公的保険の枠組みにとらわれず、一人ひとりの希望に寄り添うプライベートな看護・介護予防サービスです。外出の付き添いから在宅療養ケア、未病対策としての運動・健康サポートまで提供します。
+                            </p>
+                            <ul class="mt-6 grid gap-3 text-sm font-bold text-slate-600">
+                                <li class="flex gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i>保険適用外ニーズに対応する柔軟な看護サポート</li>
+                                <li class="flex gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i>身体特性に応じたオーダーメイド介護予防</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="service-card fade-up overflow-hidden rounded-[2rem] bg-white shadow-soft" style="transition-delay: 160ms;">
+                        <div class="service-image relative h-72 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1200&q=85" alt="健康・美容プロダクト" class="h-full w-full object-cover transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/72 via-ink/10 to-transparent"></div>
+                            <span class="absolute left-6 top-6 rounded-full bg-white/90 px-4 py-2 font-display text-xs font-extrabold tracking-[0.18em] text-brand-800">BUSINESS 04</span>
+                        </div>
+                        <div class="p-7 sm:p-9">
+                            <h3 class="balance-text font-display text-2xl font-extrabold leading-snug text-ink">美と健康のためのプロダクト提供</h3>
+                            <p class="mt-5 leading-8 text-slate-600">
+                                身体の内側と外側から美しさと健康をサポート。確かなエビデンスに基づき選定・企画したヘルスケアサプリメントや、肌に優しい美容ケアプロダクトを取り扱います。
+                            </p>
+                            <ul class="mt-6 grid gap-3 text-sm font-bold text-slate-600">
+                                <li class="flex gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i>原材料と根拠を大切にした健康補助食品</li>
+                                <li class="flex gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i>毎日のセルフケアを高める美容プロダクト</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="service-card fade-up overflow-hidden rounded-[2rem] bg-ink text-white shadow-soft lg:col-span-2" style="transition-delay: 200ms;">
+                        <div class="grid lg:grid-cols-[0.88fr_1.12fr]">
+                            <div class="service-image relative min-h-72 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85" alt="各種研修セミナー企画・開催・運営" class="h-full w-full object-cover transition duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-ink/72 via-transparent to-transparent"></div>
+                                <span class="absolute left-6 top-6 rounded-full bg-white/90 px-4 py-2 font-display text-xs font-extrabold tracking-[0.18em] text-brand-800">BUSINESS 05</span>
+                            </div>
+                            <div class="p-7 sm:p-10 lg:p-12">
+                                <h3 class="balance-text font-display text-2xl font-extrabold leading-snug sm:text-3xl">各種研修セミナー企画・開催・運営</h3>
+                                <p class="mt-5 leading-9 text-slate-300">
+                                    時代のトレンドやニーズを捉え、多彩なテーマにおける専門的セミナーの企画から運営までをトータルプロデュースします。特別講演やワークショップを通じ、学びと交流のプラットフォームを提供します。
+                                </p>
+                                <div class="mt-8 grid gap-3 sm:grid-cols-2">
+                                    <div class="rounded-2xl border border-white/10 bg-white/5 p-5 text-sm font-bold text-brand-100">企画立案・会場手配・配信まで<br>一貫サポート</div>
+                                    <div class="rounded-2xl border border-white/10 bg-white/5 p-5 text-sm font-bold text-brand-100">医療・看護ニーズや経営改善に対応</div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company -->
+        <section id="company" class="relative overflow-hidden bg-ink py-24 text-white sm:py-28">
+            <div class="absolute inset-0 opacity-[0.08]" aria-hidden="true">
+                <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+                            <path d="M 44 0 L 0 0 0 44" fill="none" stroke="white" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+                </svg>
+            </div>
+            <div class="absolute -right-36 top-20 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl"></div>
+
+            <div class="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+                <div class="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
+                    <div class="fade-up">
+                        <span class="section-label text-brand-300">Company</span>
+                        <h2 class="mt-5 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">会社概要</h2>
+                        <p class="mt-6 leading-8 text-slate-300">
+                            三鷹エリアを拠点に、地域のヘルスケアとオンラインを通じた全国の医療ネットワークをつなぎます。
+                        </p>
+                    </div>
+
+                    <div class="fade-up overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.06] shadow-soft backdrop-blur-xl" style="transition-delay: 100ms;">
+                        <dl class="divide-y divide-white/10">
+                            <div class="grid gap-2 px-6 py-6 sm:grid-cols-[12rem_1fr] sm:px-9">
+                                <dt class="text-sm font-bold tracking-[0.16em] text-brand-200">会社名</dt>
+                                <dd class="text-lg font-bold">株式会社Wonderwall</dd>
+                            </div>
+                            <div class="grid gap-2 px-6 py-6 sm:grid-cols-[12rem_1fr] sm:px-9">
+                                <dt class="text-sm font-bold tracking-[0.16em] text-brand-200">代表者</dt>
+                                <dd>谷合 美樹</dd>
+                            </div>
+                            <div class="grid gap-2 px-6 py-6 sm:grid-cols-[12rem_1fr] sm:px-9">
+                                <dt class="text-sm font-bold tracking-[0.16em] text-brand-200">所在地</dt>
+                                <dd class="leading-8 text-slate-200">〒181-0011<br>東京都三鷹市井口1丁目13番52号</dd>
+                            </div>
+                            <div class="grid gap-4 px-6 py-6 sm:grid-cols-[12rem_1fr] sm:px-9">
+                                <dt class="text-sm font-bold tracking-[0.16em] text-brand-200">事業内容</dt>
+                                <dd>
+                                    <ul class="text-sm leading-7 text-slate-200 sm:grid-cols-2">
+                                        <li>病院や看護師の方に対しての研修</li>
+                                        <li>オンラインスクール研修</li>
+                                        <li>自費サービス訪問看護・介護予防事業</li>
+                                        <li>物販（健康、美容）</li>
+                                        <li class="sm:col-span-2">各種研修セミナー企画・開催・運営</li>
+                                    </ul>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#071418] py-10 text-slate-400">
+        <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-6 lg:px-8">
+            <div class="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-center">
+                <a href="#home" class="flex items-center gap-3">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 text-white">
+                        <i data-lucide="shield-plus" class="h-5 w-5"></i>
+                    </span>
+                    <span>
+                        <span class="block font-display text-lg font-extrabold tracking-[0.12em] text-white">Wonderwall</span>
+                        <span class="block text-[10px] font-bold tracking-[0.22em] text-slate-500">株式会社Wonderwall</span>
+                    </span>
+                </a>
+                <nav class="flex flex-wrap gap-6 text-sm font-bold" aria-label="フッターナビゲーション">
+                    <a href="#vision" class="hover:text-brand-300">Vision</a>
+                    <a href="#services" class="hover:text-brand-300">Services</a>
+                    <a href="#company" class="hover:text-brand-300">Company</a>
+                </nav>
+            </div>
+            <div class="flex flex-col justify-between gap-3 text-xs sm:flex-row">
+                <p>&copy; 2026 Wonderwall Inc. All rights reserved.</p>
+                <p>Designed for Medical Professionals & Healthcare.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            lucide.createIcons();
+
+            const header = document.getElementById('site-header');
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconMenu = document.getElementById('icon-menu');
+            const iconClose = document.getElementById('icon-close');
+            const menuLinks = mobileMenu.querySelectorAll('a');
+
+            function updateHeader() {
+                if (window.scrollY > 16) {
+                    header.classList.add('shadow-soft', 'bg-white/94');
+                } else {
+                    header.classList.remove('shadow-soft', 'bg-white/94');
+                }
+            }
+
+            function closeMobileMenu() {
+                mobileMenu.classList.add('hidden');
+                iconMenu.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+                menuButton.setAttribute('aria-expanded', 'false');
+            }
+
+            menuButton.addEventListener('click', function () {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                iconMenu.classList.toggle('hidden', !isHidden);
+                iconClose.classList.toggle('hidden', isHidden);
+                menuButton.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            menuLinks.forEach(function (link) {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.16 });
+
+            document.querySelectorAll('.fade-up').forEach(function (element) {
+                observer.observe(element);
+            });
+
+            updateHeader();
+            window.addEventListener('scroll', updateHeader, { passive: true });
+        });
+    </script>
+</body>
+</html>
